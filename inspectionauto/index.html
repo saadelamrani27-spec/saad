@@ -16,7 +16,7 @@
 <!-- PIXEL:START -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1327371405934124');
+fbq('init','984598664445184');
 fbq('track','PageView');
 </script>
 <!-- PIXEL:END -->
@@ -434,12 +434,12 @@ html[dir="ltr"] .dlg h2{font-family:var(--f-disp);text-transform:uppercase;font-
       <div style="display:flex;flex-direction:column;gap:14px">
         <div class="row2">
           <div class="field">
-            <label for="f-prenom" data-t="f_name">سميتك</label>
-            <input id="f-prenom" name="prenom" type="text" autocomplete="given-name" maxlength="30" required>
+            <label for="f-prenom" data-t="f_name">الاسم الكامل</label>
+            <input id="f-prenom" name="prenom" type="text" autocomplete="name" maxlength="60" required>
           </div>
           <div class="field">
             <label for="f-tel" data-t="f_tel">رقم الواتساب ديالك</label>
-            <input id="f-tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" pattern="0[5-7][0-9]{8}" placeholder="0612345678" dir="ltr" required>
+            <input id="f-tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" pattern="0[67][0-9]{8}" placeholder="0612345678" dir="ltr" required>
           </div>
         </div>
         <div class="row2">
@@ -483,8 +483,8 @@ html[dir="ltr"] .dlg h2{font-family:var(--f-disp);text-transform:uppercase;font-
       </div>
     </form>
     <div class="ok-box" id="msg-ok" hidden>
-      <p data-t="ok1">شكرا! الطلب ديالك واجد.</p>
-      <p data-t="ok2">إلا ما تحلّش الواتساب، كليكي هنا:</p>
+      <p data-t="ok1">شكرا! تسجل الطلب ديالك.</p>
+      <p data-t="ok2">إلا بغيتي تواصل معانا فالواتساب، كليكي هنا:</p>
       <a class="btn btn-wa" id="msg-ok-link" href="https://wa.me/212624497077" target="_blank" rel="noopener"><span data-t="ok_btn">حل الواتساب</span></a>
     </div>
   </div>
@@ -494,7 +494,7 @@ html[dir="ltr"] .dlg h2{font-family:var(--f-disp);text-transform:uppercase;font-
   // Numéro WhatsApp au format international, sans + ni espaces.
   const WHATSAPP = '212624497077';
   // Même backend Google Apps Script que l'ancien site : chaque message envoyé est ajouté à la feuille.
-  const BACKEND = 'https://script.google.com/macros/s/AKfycbw7eP6DTliUMIyYeY9_8Ejd0uF1-4-MSnSZP7CV2pwTYMhq8Y6Ccxb5D0OVhzJ80i-s/exec';
+  const BACKEND = 'https://script.google.com/macros/s/AKfycbz2rtpWLiH020PTdZPrGMYB5n21soNrn8wVjc7K5_cn3ZG1rr5k-ZF63k5jDIWqzLib9Q/exec';
   const PAGE = 'inspection-auto';
 
   const FR = {
@@ -533,18 +533,18 @@ html[dir="ltr"] .dlg h2{font-family:var(--f-disp);text-transform:uppercase;font-
     foot1: 'Inspection avant achat · Rabat · Salé', foot2: "Inspection sans démontage, ne constitue pas une garantie sur le véhicule.",
     m_title: 'Envoyez-nous votre demande', m_sub: "Remplissez ces champs, puis WhatsApp s'ouvre pour nous envoyer le message.",
     f_type: 'Votre demande', f_type1: 'Faire inspecter une voiture', f_type2: 'Juste une question',
-    f_name: 'Prénom', f_tel: 'Votre numéro WhatsApp', f_car: 'La voiture', f_place: 'Où est-elle ?', f_msg: 'Question ou remarque (facultatif)',
+    f_name: 'Nom complet', f_tel: 'Votre numéro WhatsApp', f_car: 'La voiture', f_place: 'Où est-elle ?', f_msg: 'Question ou remarque (facultatif)',
     f_place_ph: 'ex. Salé, Tabriquet',
     f_brand: 'Marque', f_brand_ph: 'Choisir la marque', f_year: 'Année', f_year_ph: "Choisir l'année",
     f_model: 'Modèle', f_model_ph: "Choisissez d'abord la marque", f_model_pick: 'Choisir le modèle', f_model_other: 'Autre modèle',
     e_brand: 'Choisissez la marque de la voiture.', e_model: 'Choisissez le modèle.',
     f_send: 'Envoyer sur WhatsApp',
-    ok1: 'Merci ! Votre demande est prête.', ok2: "Si WhatsApp ne s'est pas ouvert :", ok_btn: 'Ouvrir WhatsApp',
+    ok1: 'Merci ! Votre demande a été enregistrée.', ok2: "Vous pouvez également nous contacter sur WhatsApp :", ok_btn: 'Ouvrir WhatsApp',
     alt_report: "Rapport d'inspection",
-    e_name: 'Indiquez votre prénom.', e_tel: 'Entrez votre numéro WhatsApp à 10 chiffres, par exemple 0612345678.',
+    e_name: 'Indiquez votre nom complet.', e_tel: 'Entrez votre numéro WhatsApp à 10 chiffres, par exemple 0612345678.',
     badge: 'Exemple', title: 'Inspection Auto · Rabat Salé'
   };
-  const AR = { f_model_ph: 'اختار الماركة الأولى', f_model_pick: 'اختار الموديل', f_model_other: 'موديل آخر', e_model: 'اختار الموديل.', e_brand: 'اختار الماركة ديال الطوموبيل.', e_name: 'كتب سميتك عافاك.', e_tel: 'كتب رقم الواتساب ديالك: 10 ديال الأرقام، مثلا 0612345678.', badge: 'مثال', title: document.title };
+  const AR = { f_model_ph: 'اختار الماركة الأولى', f_model_pick: 'اختار الموديل', f_model_other: 'موديل آخر', e_model: 'اختار الموديل.', e_brand: 'اختار الماركة ديال الطوموبيل.', e_name: 'كتب الاسم الكامل عافاك.', e_tel: 'كتب رقم الواتساب ديالك: 10 ديال الأرقام، مثلا 0612345678.', badge: 'مثال', title: document.title };
 
   // Le texte darija est déjà dans la page : on le garde pour pouvoir revenir.
   document.querySelectorAll('[data-t]').forEach(function (el) { AR[el.dataset.t] = el.innerHTML; });
@@ -707,20 +707,22 @@ html[dir="ltr"] .dlg h2{font-family:var(--f-disp);text-transform:uppercase;font-
     el.addEventListener('click', function () { if (window.fbq) fbq('track', 'Contact'); });
   });
 
-  form.addEventListener('submit', function (e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     err.textContent = '';
     if (f('website').value) return;
     const prenom = tidy('prenom');
     const tel = f('tel').value.replace(/\D/g, '');
     if (!prenom) { err.textContent = T('e_name'); f('prenom').focus(); return; }
-    if (!/^0[5-7]\d{8}$/.test(tel)) { err.textContent = T('e_tel'); f('tel').focus(); return; }
+    if (!/^0[67]\d{8}$/.test(tel)) { err.textContent = T('e_tel'); f('tel').focus(); return; }
     const marque = f('marque').value;
     if (!marque) { err.textContent = T('e_brand'); f('marque').focus(); return; }
     const modele = f('modele').value;
     if (!modele) { err.textContent = T('e_model'); f('modele').focus(); return; }
-    const voiture = [marque, modele === 'autre' ? '' : modele, f('annee').value].filter(Boolean).join(' ');
+    const voiture = [marque, modele === 'autre' ? '' : modele].filter(Boolean).join(' ');
     const lieu = tidy('lieu');
+    const year=f('annee').value;
+    if(!year || !lieu){err.textContent=lang==='fr'?'Indiquez l’année et le lieu.':'كتب العام وفين كاينة الطوموبيل.';return;}
     const question = tidy('texte');
     const type = 'inspection';
     const texte = [
@@ -729,17 +731,18 @@ html[dir="ltr"] .dlg h2{font-family:var(--f-disp);text-transform:uppercase;font-
       question
     ].filter(Boolean).join(' | ');
 
-    const ref = 'IA-' + Math.floor(1000 + Math.random() * 9000);
-    // Mêmes champs que l'ancien formulaire, pour que le backend range la ligne comme avant.
-    const data = new URLSearchParams({
-      type: 'coach_message', ref: ref, name: prenom, phone: tel,
-      offer: type === 'question' ? 'Question / info' : 'Inspection avant achat', price: '',
-      message: texte, btn: btn, device: device,
-      src: src, camp: sess('ia_camp'), ad: sess('ia_ad'), website: f('website').value
-    });
-    try { fetch(BACKEND, { method: 'POST', mode: 'no-cors', keepalive: true, body: data }).catch(function () {}); } catch (x) {}
-    if (window.fbq) fbq('track', 'Lead');
-
+    const ref = form.dataset.bookingId || ('IA-' + crypto.randomUUID());
+    form.dataset.bookingId=ref;
+    const data = new URLSearchParams({id:ref,name:prenom,phone:tel,car:voiture,year:year,location:lieu,note:question,source:src,campaign:sess('ia_camp'),ad:sess('ia_ad'),page:location.origin+location.pathname,website:f('website').value});
+    const submit=form.querySelector('[type="submit"]'); if(submit)submit.disabled=true;
+    try {
+      const response=await fetch(BACKEND,{method:'POST',body:data});
+      const result=await response.text();
+      if(!response.ok || !/^(OK|DUP) /.test(result))throw Error('booking not saved');
+      if(result.startsWith('OK ') && window.fbq)fbq('track','Lead',{}, {eventID:ref});
+    } catch(x){err.textContent=lang==='fr'?'Envoi impossible. Réessayez ou contactez-nous sur WhatsApp.':'ما تصيفطش الطلب. عاود حاول أو تاصل بينا فالواتساب.';if(submit)submit.disabled=false;return;}
+    if(submit)submit.disabled=false;
+    delete form.dataset.bookingId;
     const msg = lang === 'fr'
       ? 'Bonjour, je suis ' + prenom + '. ' + (type === 'question' ? "J'ai une question sur l'inspection avant achat." : 'Je veux faire inspecter une voiture avant de l\'acheter.') +
         '\nTéléphone : ' + tel + (voiture ? '\nVoiture : ' + voiture : '') + (lieu ? '\nLieu : ' + lieu : '') + (question ? '\n' + question : '') + '\n(Réf ' + ref + ')'
@@ -751,8 +754,7 @@ html[dir="ltr"] .dlg h2{font-family:var(--f-disp);text-transform:uppercase;font-
     ok.hidden = false;
     form.reset();
     fillModels();
-    const w = window.open(link, '_blank');
-    if (w) { try { w.opener = null; } catch (x) {} }
+
   });
 </script>
 <script>
